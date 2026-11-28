@@ -1,0 +1,21 @@
+{
+  "title": "Chromatic Numbers of Diagonal Graphs Without Complete Mappings: Resolving the Dichotomy in Problem 8.3 of Bailey, Cameron, Praeger, and Schneider (with Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Self-contained mathematical note (NOTE.pdf), standalone GAP and Python verification scripts, and unconditional Lean 4.33.1 (Mathlib) formalization resolving the dichotomy in Problem 8.3 of R. A. Bailey, P. J. Cameron, C. E. Praeger, and C. Schneider, 'The geometry of diagonal groups', Transactions of the American Mathematical Society 375 (2022), 5259-5311 (arXiv:2007.10726), and refuting the even-m equality conjecture in Section 6 of R. A. Bailey and P. J. Cameron, 'The diagonal graph', Journal of the Ramanujan Mathematical Society 36 (2021), 353-361 (arXiv:2101.02451).",
+  "creators": [
+    {
+      "name": "Le, Linh V. H."
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "diagonal graphs",
+    "diagonal groups",
+    "chromatic number",
+    "complete mappings",
+    "Hall-Paige theorem",
+    "Latin hypercubes",
+    "Lean 4",
+    "formalized mathematics"
+  ]
+}
