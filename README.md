@@ -11,7 +11,6 @@
 
 ## Overview
 
-> **Author & Methodology Note:** The author is not a professional mathematician and used AI-assisted computational search alongside GAP and Lean 4 to obtain these constructions, compiling the working notes (`NOTE.md` / `NOTE.pdf`) around the 49-line formal problem specification in Lean 4 (`BaileyCameron/Statement.lean`) and standalone GAP/Python verifiers. The Scope Table below records the exact boundary between results verified by the Lean 4 kernel (`leanchecker` replayed) and results established by written mathematical proofs with standalone finite-certificate scripts.
 
 This repository resolves the dichotomy in **Problem 8.3** of R. A. Bailey, Peter J. Cameron, Cheryl E. Praeger, and Csaba Schneider, *"The geometry of diagonal groups"*, *Transactions of the American Mathematical Society* **375** (2022), 5259–5311 (`doi:10.1090/tran/8507`, `arXiv:2007.10726`), in the direction of strict improvement, and refutes the accompanying even-$m$ equality conjecture in Section 6 of R. A. Bailey and P. J. Cameron, *"The diagonal graph"*, *Journal of the Ramanujan Mathematical Society* **36** (2021), 353–361 (`arXiv:2101.02451`):
 

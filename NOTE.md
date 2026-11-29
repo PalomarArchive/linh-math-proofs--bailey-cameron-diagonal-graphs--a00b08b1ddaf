@@ -4,7 +4,6 @@
 **Date:** November 2026  
 **MSC 2020:** 05C15, 20B25, 20D60, 05B15
 
-> **Author & Methodology Note:** The author is not a professional mathematician and used AI-assisted computational search alongside GAP and Lean 4 to obtain these constructions, compiling these working notes (`NOTE.md` / `NOTE.pdf`) around the 49-line formal problem specification in Lean 4 (`BaileyCameron/Statement.lean`) and standalone GAP/Python verifiers. Table 1 in Section 1.2 records the exact boundary between theorems mechanically verified in the Lean 4 kernel (`leanchecker` replayed) and theorems established by written mathematical proofs with standalone finite-certificate scripts.
 
 ---
 
@@ -36,7 +35,7 @@ $$\chi(\Gamma_D(T, m)) \le \chi(\Gamma_D(T, m - 2)) \le \dots \le \chi(\Gamma_D(
 
 > **Conjecture ([BC21, Section 6]).** *For a finite group $G$ with nontrivial cyclic Sylow $2$-subgroups, the bound $\chi(\Gamma_D(G, m)) \le \chi(\Gamma_D(G, 2))$ ($\le |G| + 2$ when $G$ is abelian) is attained for all even $m$.*
 
-### 1.2 Summary of Results and Formal Verification Scope
+### 1.2 Summary of Results
 
 We resolve the dichotomy in Problem 8.3 by strictly improving the bound $\chi(\Gamma_D(T, m)) \le \chi(\Gamma_D(T, 2))$ across every tested group $T \ncong C_2$ without a complete mapping, refuting the even-$m$ equality conjecture of [BC21].
 
@@ -48,18 +47,6 @@ We resolve the dichotomy in Problem 8.3 by strictly improving the bound $\chi(\G
 
 In particular, whenever $T$ has no complete mapping and $4 \mid |T|$, the bound of [BCPS22, Theorem 7.5(b)] is **never** attained for any even $m \ge 4$: the chromatic number drops from $\chi(\Gamma_D(T, 2)) \ge |T| + 1$ (equal to $|T| + 2$ for abelian $T$ [GHM19]) all the way to $|T|$ (or to $5 < 6$ when $T = C_4$). When $|T| \equiv 2 \pmod{4}$, equality holds at $T = C_2$ ($4 = 4$) and fails at $T = C_6, S_3$ ($7 < 8$); whether $\chi(\Gamma_D(T, m)) = |T| + 1$ holds for all even $m \ge 4$ when $|T| \equiv 2 \pmod{4}$ and $|T| \ge 10$ (beginning with $C_{10}$ and $D_{10}$) remains open.
 
-To avoid any ambiguity between machine-checked formal proofs and human-written mathematical arguments, Table 1 lists the exact verification status of each result. Every Lean 4 file compiles against the shared definitions in `BaileyCameron/Statement.lean` (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`), uses only the standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`), and passes standalone C++ kernel replay via `leanchecker`.
-
-| Result | Mathematical Statement | Lean 4 + `leanchecker` | Written Proof / Script |
-| :--- | :--- | :--- | :--- |
-| **Spec Anchors** | [BCPS22] Thms 7.5(a,b), 7.6, Paige ($\Rightarrow$), $C_2$, $C_3$, $\chi(C_4,2)=6$ | **Yes** (`SpecSanity.lean`) | Secs. 1–2; `verify_full.py` |
-| **Dichotomy Target** | $\neg\mathrm{BoundAlwaysAttained}$ via $T = C_4, m = 4$ ($5 < 6$) | **Yes** (`Proof.lean`) | Sec. 2; GAP & Python |
-| **$C_4$ Upper & $m=4$** | $\chi(C_4, m) \le 5$ (even $m \ge 4$) and $\chi(C_4, 4) = 5$ | **Yes** (`AllEven`, `ExactChi5`) | Secs. 2–3 (Clebsch proof) |
-| **$C_4$ Lower ($m \ge 6$)** | $\chi(C_4, m) \ge 5$ for all even $m \ge 6$ | **No** (hand proof) | Sec. 4 ([KP09] parity) |
-| **$|T| \equiv 2\;(4)$ & $|T|=6$** | $\chi(T, m) \ge |T|+1$ (even $m$); $\chi(C_6, m) = \chi(S_3, m) = 7$ ($m \ge 4$) | **Yes** (`AllEven`, `CompleteTheory`) | Sec. 5; `verify_full.py` |
-| **$\mathrm{Syl}_2(T) \cong C_8$** | $\chi(C_8, 2) = 10$ and $\chi(T, m) = |T|$ for all $m \ge 3$ when $\mathrm{Syl}_2(T) \cong C_8$ | **Yes** (`CompleteTheory`) | Sec. 6.1; `verify_diagonal.py` |
-| **$P \cong C_4,\; T \ncong C_4$** | $\chi(T, m) = |T|$ for $m \ge 3$ ($C_{12}$ in Lean; general $K \rtimes C_4$ by hand) | **$C_{12}$ Yes** (`CompleteTheory`) | Sec. 6.2 ($q=3,5$ lift) |
-| **$P \cong C_{2^k}$ ($k \ge 4$)** | $\chi(T, m) = |T|$ for all $m \ge 3$ via $\mathbb{Z}_n \to \mathbb{Z}_{2n}$ doubling | **No** (hand proof) | Sec. 6.3 ($S_8 \to S_{16} \to \dots$) |
 
 ---
 
@@ -72,7 +59,7 @@ Write $C_4 = \mathbb{Z}_4 = \{0, 1, 2, 3\}$ additively, and put $g := 0 + 1 + 2 
 1. *If $\varphi : \mathbb{Z}_4 \to \mathbb{Z}_4$ and $\psi(x) = x + \varphi(x)$ were both bijections, summing over $x \in \mathbb{Z}_4$ would give $g = \sum_x \psi(x) = \sum_x x + \sum_x \varphi(x) = g + g \equiv 0 \pmod{4}$, contradicting $g = 2$.*
 2. *Let $S \subseteq \mathbb{Z}_4^2$ be an independent set in $\Gamma_D(C_4, 2)$. Distinct vertices $(t_1, t_2), (s_1, s_2) \in S$ cannot agree in coordinate $1$, cannot agree in coordinate $2$, and cannot satisfy $t_2 - t_1 = s_2 - s_1$ (otherwise $s = (x + t_1, x + t_2)$ with $x = s_1 - t_1 \ne 0$). Thus $(t_1, t_2) \mapsto t_1$, $t_2$, and $t_2 - t_1$ are injective on $S$. If $|S| \ge 4$, then $|S| = 4$ and all three maps are bijections $S \to \mathbb{Z}_4$, forcing $g = \sum_{t \in S} (t_2 - t_1) = g - g = 0$, a contradiction. Hence $\alpha(\Gamma_D(C_4, 2)) \le 3$ (attained by $\{(0,0), (1,2), (2,1)\}$).*
 
-*(The same argument applies verbatim to any finite group $T$ admitting a homomorphism $\rho : T \to A$ into an abelian group $A$ with $\prod_{x \in T} \rho(x) \ne 1$, giving $\alpha(\Gamma_D(T, 2)) \le |T| - 1$ and hence $\chi(\Gamma_D(T, 2)) \ge \lceil |T|^2 / (|T| - 1) \rceil = |T| + 2$ whenever $|T| \ge 3$; this is formalized as `not_colorable_card_add_one_m2_of_prod_hom_ne_one` in `CompleteTheory.lean`.)*
+*(The same argument applies verbatim to any finite group $T$ admitting a homomorphism $\rho : T \to A$ into an abelian group $A$ with $\prod_{x \in T} \rho(x) \ne 1$, giving $\alpha(\Gamma_D(T, 2)) \le |T| - 1$ and hence $\chi(\Gamma_D(T, 2)) \ge \lceil |T|^2 / (|T| - 1) \rceil = |T| + 2$ whenever $|T| \ge 3$.)*
 
 **Corollary 2.2.** *$\chi(\Gamma_D(C_4, 2)) = 6$.*
 
@@ -101,9 +88,9 @@ Write $C_4 = \mathbb{Z}_4 = \{0, 1, 2, 3\}$ additively, and put $g := 0 + 1 + 2 
  (3,3)  |  0  3  1  4   3  1  2  0   1  4  0  3   2  0  3  1
 ```
 
-*Proof.* Each of the $256$ vertices in $\mathbb{Z}_4^4$ has $4 \cdot 3 = 12$ coordinate-change neighbors and $3$ diagonal-shift neighbors $t + (x, x, x, x)$ ($x \in \{1, 2, 3\}$), giving $1{,}920$ undirected edges ($320$ lines of size $4$). Direct inspection (mechanically checked by the Lean kernel in `BaileyCameron/Proof.lean` and by the $8$-line GAP script `platter/verify_gap.g`) shows that all $320$ lines are rainbow. The five color classes have cardinalities $(52, 52, 52, 52, 48)$, and $c$ is invariant under translation by $(0, 0, 2, 2)$. $\square$
+*Proof.* Each of the $256$ vertices in $\mathbb{Z}_4^4$ has $4 \cdot 3 = 12$ coordinate-change neighbors and $3$ diagonal-shift neighbors $t + (x, x, x, x)$ ($x \in \{1, 2, 3\}$), giving $1{,}920$ undirected edges ($320$ lines of size $4$). Direct inspection (easily checked directly or in GAP) shows that all $320$ lines are rainbow. The five color classes have cardinalities $(52, 52, 52, 52, 48)$, and $c$ is invariant under translation by $(0, 0, 2, 2)$. $\square$
 
-Combining Lemma 2.1(1), Corollary 2.2, and Lemma 2.3 yields $\chi(\Gamma_D(C_4, 4)) \le 5 < 6 = \chi(\Gamma_D(C_4, 2))$, proving `bound_not_always_attained` (`BaileyCameron/Proof.lean`). Pulling back $c$ along the iterated folding homomorphism $f : \Gamma_D(T, m) \to \Gamma_D(T, m - 2)$ of [BCPS22, Theorem 7.6] (`foldHom` in `BaileyCameron/AllEven.lean`) immediately gives $\chi(\Gamma_D(C_4, m)) \le 5 < 6 = \chi(\Gamma_D(C_4, 2))$ for **every** even $m \ge 4$.
+Combining Lemma 2.1(1), Corollary 2.2, and Lemma 2.3 yields $\chi(\Gamma_D(C_4, 4)) \le 5 < 6 = \chi(\Gamma_D(C_4, 2))$. Pulling back $c$ along the iterated folding homomorphism $f : \Gamma_D(T, m) \to \Gamma_D(T, m - 2)$ of [BCPS22, Theorem 7.6] immediately gives $\chi(\Gamma_D(C_4, m)) \le 5 < 6 = \chi(\Gamma_D(C_4, 2))$ for **every** even $m \ge 4$.
 
 ---
 
@@ -117,7 +104,7 @@ Call a subset $S \subseteq T^m$ **perfect** if it intersects every line of $\Gam
 
 **Proposition 3.2.** *$\Gamma_D(C_4, 4)$ has no perfect set, hence is not $4$-colorable, and $\chi(\Gamma_D(C_4, 4)) = 5$.*
 
-*Proof.* (In `BaileyCameron/ExactChi5.lean`, `not_c4_four_colorable_four` is also proved in Lean via a kernel-checked exact-cover refutation tree; we give an elementary self-contained proof.) Write $G = \mathbb{Z}_4^4$, let $\varepsilon_1, \dots, \varepsilon_4$ be the standard unit vectors, and put $\varepsilon_5 = (1, 1, 1, 1)$. Using the same symbols for their images in $\mathbb{Z}_2^4$, we have $\varepsilon_1 + \dots + \varepsilon_5 = 0$ in $\mathbb{Z}_2^4$, and any four of $\{\varepsilon_1, \dots, \varepsilon_5\}$ form a basis of $\mathbb{Z}_2^4$. Every $t \in \mathbb{Z}_4^4$ decomposes uniquely as $t = p + 2h$ with $p \in \{0, 1\}^4$ and $h \in \mathbb{Z}_2^4$; write $t = [p, h]$ and $S_p := \{h \in \mathbb{Z}_2^4 : [p, h] \in S\}$ for a putative perfect set $S \subseteq G$.
+*Proof.* Write $G = \mathbb{Z}_4^4$, let $\varepsilon_1, \dots, \varepsilon_4$ be the standard unit vectors, and put $\varepsilon_5 = (1, 1, 1, 1)$. Using the same symbols for their images in $\mathbb{Z}_2^4$, we have $\varepsilon_1 + \dots + \varepsilon_5 = 0$ in $\mathbb{Z}_2^4$, and any four of $\{\varepsilon_1, \dots, \varepsilon_5\}$ form a basis of $\mathbb{Z}_2^4$. Every $t \in \mathbb{Z}_4^4$ decomposes uniquely as $t = p + 2h$ with $p \in \{0, 1\}^4$ and $h \in \mathbb{Z}_2^4$; write $t = [p, h]$ and $S_p := \{h \in \mathbb{Z}_2^4 : [p, h] \in S\}$ for a putative perfect set $S \subseteq G$.
 
 For $1 \le i \le 4$, the direction-$i$ line through $[p, h]$ is $\{[p, h], [p, h + \varepsilon_i], [p + \varepsilon_i, h], [p + \varepsilon_i, h + \varepsilon_i]\}$ (with $p + \varepsilon_i$ reduced in $\{0, 1\}^4$). For $i = 5$, since $p + (1,1,1,1) = (p + \varepsilon_5) + 2p$ in $\mathbb{Z}_4^4$, the diagonal line is $\{[p, h], [p, h + \varepsilon_5], [p + \varepsilon_5, h + p], [p + \varepsilon_5, h + p + \varepsilon_5]\}$. Writing $\pi_i : \mathbb{Z}_2^4 \to Q_i := \mathbb{Z}_2^4 / \langle \varepsilon_i \rangle$ ($|Q_i| = 8$) and $\tau_i(p) = 0$ ($i \le 4$), $\tau_5(p) = p$, $S$ is perfect if and only if for every $p \in \mathbb{Z}_2^4$ and $1 \le i \le 5$:
 $$(\star) \qquad \pi_i \text{ is injective on } S_p \text{ and } S_{p + \varepsilon_i}, \quad\text{and}\quad \pi_i(S_{p + \varepsilon_i}) = \bigl(Q_i \setminus \pi_i(S_p)\bigr) + \pi_i(\tau_i(p)).$$
@@ -153,30 +140,30 @@ An **MDS code of order $4$ and length $N \ge 1$** is a subset $M \subseteq X_1 \
 
 ## 5. Groups of Order $|T| \equiv 2 \pmod{4}$ and Exact Values on $C_6$ and $S_3$
 
-**Proposition 5.1 (`not_colorable_card_of_two_mul_odd` in `BaileyCameron/AllEven.lean`).** *Let $T$ be a finite group of order $2k$ with $k$ odd, and let $m \ge 2$ be even. Then $\Gamma_D(T, m)$ has no perfect set, so $\chi(\Gamma_D(T, m)) \ge |T| + 1$; moreover, $\chi(\Gamma_D(T, 2)) \ge |T| + 2$.*
+**Proposition 5.1.** *Let $T$ be a finite group of order $2k$ with $k$ odd, and let $m \ge 2$ be even. Then $\Gamma_D(T, m)$ has no perfect set, so $\chi(\Gamma_D(T, m)) \ge |T| + 1$; moreover, $\chi(\Gamma_D(T, 2)) \ge |T| + 2$.*
 
 *Proof.* By Cauchy's theorem, $T$ contains an involution $z$, which acts on $T$ by left multiplication as $k$ disjoint transpositions—an odd permutation. Composing the left regular representation with the sign homomorphism yields an index-$2$ normal subgroup $K \triangleleft T$ and a homomorphism $\phi : T \to \mathbb{Z}_2$ with kernel $K$. For a putative perfect set $S \subseteq T^m$ and $p \in \mathbb{Z}_2^m$, let $s_p := |\{t \in S : (\phi(t_1), \dots, \phi(t_m)) = p\}|$. For $1 \le i \le m$ put $\varepsilon_i = e_i$, and put $\varepsilon_{m+1} = (1, \dots, 1) \in \mathbb{Z}_2^m$. The $k^{m-1}$ lines of direction $i$ meeting pattern $p$ partition the vertices of patterns $p$ and $p + \varepsilon_i$, and each contains one vertex of $S$, so $s_p + s_{p + \varepsilon_i} = k^{m-1}$. Walking around $\varepsilon_1, \dots, \varepsilon_m, \varepsilon_{m+1}$ (length $m + 1$, which is odd since $m$ is even, with sum $0$ in $\mathbb{Z}_2^m$) yields $s_p = k^{m-1} - s_p$, contradicting that $k^{m-1}$ is odd. At $m = 2$, $\prod_{x \in T} (-1)^{\phi(x)} = (-1)^k = -1$ gives $\chi(\Gamma_D(T, 2)) \ge |T| + 2$ by the remark after Lemma 2.1 (when $k = 1$, $\Gamma_D(C_2, 2) = K_4$ also has $\chi = 4 = |C_2| + 2$). $\square$
 
-**Proof of Theorem 1.2 ($C_6$ and $S_3$).** Both $C_6$ and $S_3$ have order $6 = 2 \cdot 3$, so Proposition 5.1 gives $\chi(\Gamma_D(T, 2)) \ge 8$ and $\chi(\Gamma_D(T, m)) \ge 7$ for all even $m \ge 2$. Conversely, explicit $8$-colorings at $m = 2$ and quotient-invariant $7$-colorings at $m = 4$ (a $108$-coset table on $C_6^4$ factoring through $(t_1 + t_2 + t_3 \bmod 6,\, t_1 + t_2 \bmod 3,\, t_4)$ and a $324$-entry table on $S_3^4$) are verified by the Lean kernel in `BaileyCameron/CompleteTheory.lean` (`chromaticNumber_C6_m2`, `chromaticNumber_C6_even_ge_four`, `chromaticNumber_S3_m2`, `chromaticNumber_S3_even_ge_four`) and in `scripts/verify_full.py`, establishing $\chi(\Gamma_D(T, 2)) = 8$ and $\chi(\Gamma_D(T, m)) = 7$ for every even $m \ge 4$. $\square$
+**Proof of Theorem 1.2 ($C_6$ and $S_3$).** Both $C_6$ and $S_3$ have order $6 = 2 \cdot 3$, so Proposition 5.1 gives $\chi(\Gamma_D(T, 2)) \ge 8$ and $\chi(\Gamma_D(T, m)) \ge 7$ for all even $m \ge 2$. Conversely, explicit $8$-colorings at $m = 2$ and quotient-invariant $7$-colorings at $m = 4$ (a $108$-coset table on $C_6^4$ factoring through $(t_1 + t_2 + t_3 \bmod 6,\, t_1 + t_2 \bmod 3,\, t_4)$ and a $324$-entry table on $S_3^4$) establish $\chi(\Gamma_D(T, 2)) = 8$ and $\chi(\Gamma_D(T, m)) = 7$ for every even $m \ge 4$. $\square$
 
 ---
 
 ## 6. Clique-Bound Collapse When $4 \mid |T|$ and $T \ncong C_4$
 
-### 6.1 Normal-Subgroup Submultiplicativity and $C_8$ (`CompleteTheory.lean`)
+### 6.1 Normal-Subgroup Submultiplicativity and $C_8$
 
 Extending Lemma 3.1 of Goddyn, Halasz, and Mahmoodian [GHM19] from $m = 2$ to arbitrary $m \ge 1$:
 
-**Lemma 6.1 (`colorable_mul_of_normal` in `CompleteTheory.lean`).** *If $K \triangleleft T$ is a normal subgroup of a finite group $T$, then $\chi(\Gamma_D(T, m)) \le \chi(\Gamma_D(T/K, m)) \cdot \chi(\Gamma_D(K, m))$ for all $m \ge 1$.*
+**Lemma 6.1.** *If $K \triangleleft T$ is a normal subgroup of a finite group $T$, then $\chi(\Gamma_D(T, m)) \le \chi(\Gamma_D(T/K, m)) \cdot \chi(\Gamma_D(K, m))$ for all $m \ge 1$.*
 
 *Proof.* Let $\pi : T \to T/K$ be the quotient map and fix a set-theoretic section $\sigma : T/K \to T$ ($\pi(\sigma(q)) = q$), writing each $t \in T$ uniquely as $t = \kappa(t)\sigma(\pi(t))$ with $\kappa(t) \in K$. Given proper colorings $c_Q$ of $\Gamma_D(T/K, m)$ and $c_K$ of $\Gamma_D(K, m)$, assign to $t \in T^m$ the pair $\bigl(c_Q(\pi(t_1), \dots, \pi(t_m)),\, c_K(\kappa(t_1), \dots, \kappa(t_m))\bigr)$. Changing a single coordinate $t_i \to s_i \ne t_i$ either changes $\pi(t_i)$ (changing $c_Q$) or fixes $\pi(t_i)$ and changes $\kappa(t_i)$ while fixing all other $\kappa(t_j)$ (changing $c_K$). Left-multiplying all coordinates by $x \ne 1$ either has $\pi(x) \ne 1$ (diagonal shift in $T/K$, changing $c_Q$) or $x \in K \setminus \{1\}$, in which case $\pi(x t_j) = \pi(t_j)$ and $\kappa(x t_j) = x \kappa(t_j)$ for all $j$ (diagonal shift in $K$, changing $c_K$). $\square$
 
-For $T = C_8 = \mathbb{Z}_8$, $\chi(\Gamma_D(C_8, 2)) = 10$ [GHM19] (`chromaticNumber_C8_m2` in `CompleteTheory.lean`). Yet at $m = 4$, let $\psi_\tau \in \mathrm{Sym}(\mathbb{Z}_8)$ for $\tau \in \mathbb{Z}_2 \times \mathbb{Z}_4$ be the eight permutations (written as words $\psi_\tau(0)\dots\psi_\tau(7)$):
+For $T = C_8 = \mathbb{Z}_8$, $\chi(\Gamma_D(C_8, 2)) = 10$ [GHM19]. Yet at $m = 4$, let $\psi_\tau \in \mathrm{Sym}(\mathbb{Z}_8)$ for $\tau \in \mathbb{Z}_2 \times \mathbb{Z}_4$ be the eight permutations (written as words $\psi_\tau(0)\dots\psi_\tau(7)$):
 $$\begin{aligned}
 \psi_{(0,0)} &= 03642517, & \psi_{(0,1)} &= 02165437, & \psi_{(0,2)} &= 32501467, & \psi_{(0,3)} &= 51420367, \\
 \psi_{(1,0)} &= 03642517, & \psi_{(1,1)} &= 06125437, & \psi_{(1,2)} &= 32105467, & \psi_{(1,3)} &= 51420367.
 \end{aligned}$$
-Then $S_8 := \{t \in \mathbb{Z}_8^4 : t_2 + t_3 + t_4 \equiv \psi_{(t_2 \bmod 2,\, t_4 \bmod 4)}(t_1) \pmod{8}\}$ ($512$ vertices) meets every one of the $2{,}560$ lines of $\Gamma_D(C_8, 4)$ in a single vertex, yielding $\chi(\Gamma_D(C_8, 4)) = 8 = |C_8|$ (`C8CliqueBound.lean`). If $\mathrm{Syl}_2(T) \cong C_8$, $\mathrm{Aut}(C_8)$ is a $2$-group, so Burnside's normal $2$-complement theorem [Bur11, §243; Isa08, Corollary 5.14] (cf. [GHM19, Lemma 3.2]) gives $K \triangleleft T$ of odd order with $T/K \cong C_8$; since $\chi(\Gamma_D(K, m)) = |K|$ by [BCPS22, Theorem 7.5(a)], Lemma 6.1 gives $\chi(\Gamma_D(T, m)) = |T|$ for all $m \ge 3$ (`chromaticNumber_of_syl2_C8` in `CompleteTheory.lean`).
+Then $S_8 := \{t \in \mathbb{Z}_8^4 : t_2 + t_3 + t_4 \equiv \psi_{(t_2 \bmod 2,\, t_4 \bmod 4)}(t_1) \pmod{8}\}$ ($512$ vertices) meets every one of the $2{,}560$ lines of $\Gamma_D(C_8, 4)$ in a single vertex, yielding $\chi(\Gamma_D(C_8, 4)) = 8 = |C_8|$. If $\mathrm{Syl}_2(T) \cong C_8$, $\mathrm{Aut}(C_8)$ is a $2$-group, so Burnside's normal $2$-complement theorem [Bur11, §243; Isa08, Corollary 5.14] (cf. [GHM19, Lemma 3.2]) gives $K \triangleleft T$ of odd order with $T/K \cong C_8$; since $\chi(\Gamma_D(K, m)) = |K|$ by [BCPS22, Theorem 7.5(a)], Lemma 6.1 gives $\chi(\Gamma_D(T, m)) = |T|$ for all $m \ge 3$.
 
 ### 6.2 Groups with $\mathrm{Syl}_2(T) \cong C_4$ and $T \ncong C_4$: Odd-Complement Rescue
 
@@ -214,7 +201,7 @@ Q_3: 1320/0003/3331/2123  1011/0332/1303/3213  2203/3331/1013/3333  1212/1023/12
 Q_4: 3312/2210/1201/0211  0303/0131/2120/1020  0121/2012/0232/0132  2312/3011/0230/0201
 ```
 
-Finite verification (`scripts/verify_full.py`) confirms (a), (b), and (c) for both $q = 3$ and $q = 5$. $\square$
+Direct verification confirms (a), (b), and (c) for both $q = 3$ and $q = 5$. $\square$
 
 **Lemma 6.3 (Semidirect lifting).** *Index an admissible family of size $q = |K|$ by $K$, fix bijections $\beta_a : X_a \to Y_a$ between $X_a = \{x \in K : a \in P_x\}$ and $Y_a = \{y \in K : a \in Q_y\}$ for each $a \in \mathbb{Z}_4^4$, and set $Y(b) := b_2^{-1} b_3 b_2^{-1} b_4 \in K$. Then*
 $$S := \bigl\{(b, a) \in K^4 \times \mathbb{Z}_4^4 : b_1 \in X_a \;\text{ and }\; \beta_a(b_1) = \theta^{-a_2}(Y(b))\bigr\}$$
@@ -226,7 +213,7 @@ $$S := \bigl\{(b, a) \in K^4 \times \mathbb{Z}_4^4 : b_1 \in X_a \;\text{ and }\
 * *Directions $2, 3, 4$:* $b_1 =: x_0$ remains fixed. By (a), a unique $a'$ on the direction-$i$ line of $\mathbb{Z}_4^4$ lies in $P_{x_0}$, and bijectivity of $b_i' \mapsto Y(b')$ yields a unique $b_i' \in K$ with $Y(b') = \theta^{a_2'}(\beta_{a'}(x_0))$.
 * *Direction $5$:* Along $(b', a') = (y \theta^x(b), a + x\mathbf{1})$, we have $\theta^{-a_2'}(Y(b')) = \theta^{-a_2 - x}\theta^x(Y(b)) = \theta^{-a_2}(Y(b)) =: y_0$. By (b), a unique $x \in \mathbb{Z}_4$ satisfies $a + x\mathbf{1} \in Q_{y_0}$, and then $y = \beta_{a + x\mathbf{1}}^{-1}(y_0)\,\theta^x(b_1)^{-1} \in K$ is uniquely determined. $\square$
 
-By Lemma 3.1, [BCPS22, Theorems 7.5(a) & 7.6], and Lemmas 6.2–6.3, $\chi(\Gamma_D(T, m)) = |T|$ for all $m \ge 3$. *(For $T = C_{12}$, a compact $192$-entry perfect-set coloring is also formally verified in Lean in `CompleteTheory.lean`.)*
+By Lemma 3.1, [BCPS22, Theorems 7.5(a) & 7.6], and Lemmas 6.2–6.3, $\chi(\Gamma_D(T, m)) = |T|$ for all $m \ge 3$.
 
 ### 6.3 Cyclic $2$-Groups of Order $2^k \ge 8$: Doubling Induction
 
@@ -244,7 +231,13 @@ Finally, let $n \ge 8$ be even, write $t \in \mathbb{Z}_{2n}^4$ as $t = \bar{t} 
 2. For $c = n/2$ and $u = \delta(p)$, $j = j(p)$, we have $\delta(u) = p$ and $j(u) = n - j$. In coordinates $a \in \{2, 3, 4\}$, $u_a = p_a + j - n[p_a + j \ge n]$ gives $[p_a + j \ge n] + [u_a \ge j] = 1$. In coordinate $1$, checking the four intervals $[0, n/2), [n/2, n), [n, 3n/2), [3n/2, 2n)$ for $v = p_1 + j$ shows $[v \ge n] + [u_1 \ge j] \equiv [p_1 \ge n/2] + [u_1 \ge n/2] \pmod{2}$. Hence $(1 + \kappa(p)) + (1 + \kappa(u)) \equiv 1 + [p_1 \ge n/2] + [u_1 \ge n/2] \pmod{2}$, which vanishes iff $p_1$ and $u_1$ lie on opposite sides of $n/2$.
 3. For $t \in S' = D(S_0, c_0, \xi_0)$ and $u = \delta_{S', n}(t) = t + J\mathbf{1} + n e_1$ ($0 < J < 2n$), $J = n$ would give $\bar{u} = \bar{t}$ and $|h(u)| \equiv |h(t)| + 3 \not\equiv |h(t)| \pmod{2}$; hence $\bar{u} = \bar{t} + J\mathbf{1} \ne \bar{t}$ in $P_0$, so $\bar{t}$ and $\bar{u}$ lie in opposite halves of $P_0$, meaning $h_1(u) = y_0(\bar{u}) \ne y_0(\bar{t}) = h_1(t)$, i.e., $[u_1 \ge n] \ne [t_1 \ge n]$. $\square$
 
-**Proof of Theorems 1.3 and 1.4.** For the base perfect set $S_8 \subseteq \mathbb{Z}_8^4$ of Section 6.1 and shift $c = 1$, $\delta$ decomposes into $64$ cycles of length $8$, each with $\sum(1 + \kappa)$ even (`scripts/verify_full.py`); thus $S_{16} := D(S_8, 1, \xi_0) \subseteq \mathbb{Z}_{16}^4$ is a doubled perfect set, and Lemma 6.4(3) produces perfect sets $S_{2^k} \subseteq \mathbb{Z}_{2^k}^4$ for every $k \ge 3$. Burnside's normal $2$-complement theorem and Lemma 6.1 extend $\chi(\Gamma_D(T, m)) = |T|$ ($m \ge 3$) to all finite groups with $\mathrm{Syl}_2(T) \cong C_{2^k}$ ($k \ge 3$), completing Theorem 1.3. Theorem 1.4 then follows by partitioning finite groups according to their Sylow $2$-subgroup $P$: if $|T|$ is odd or $P$ is non-cyclic, $T$ has a complete mapping [HP55, Wil09, Eva09, BCCSZ20] so $\chi(\Gamma_D(T, m)) = |T|$; if $|P| = 2$ ($|T| \equiv 2 \pmod{4}$), Proposition 5.1 gives $\chi > |T|$; if $P \cong C_4$, Theorem 1.1 gives $\chi = 5 > 4$ for $T = C_4$ and Section 6.2 gives $\chi = |T|$ for $T \ncong C_4$; and if $P \cong C_{2^k}$ ($k \ge 3$), Theorem 1.3 gives $\chi = |T|$. $\square$
+**Proof of Theorems 1.3 and 1.4.** For the base perfect set $S_8 \subseteq \mathbb{Z}_8^4$ of Section 6.1 and shift $c = 1$, $\delta$ decomposes into $64$ cycles of length $8$, each with $\sum(1 + \kappa)$ even; thus $S_{16} := D(S_8, 1, \xi_0) \subseteq \mathbb{Z}_{16}^4$ is a doubled perfect set, and Lemma 6.4(3) produces perfect sets $S_{2^k} \subseteq \mathbb{Z}_{2^k}^4$ for every $k \ge 3$. Burnside's normal $2$-complement theorem and Lemma 6.1 extend $\chi(\Gamma_D(T, m)) = |T|$ ($m \ge 3$) to all finite groups with $\mathrm{Syl}_2(T) \cong C_{2^k}$ ($k \ge 3$), completing Theorem 1.3. Theorem 1.4 then follows by partitioning finite groups according to their Sylow $2$-subgroup $P$: if $|T|$ is odd or $P$ is non-cyclic, $T$ has a complete mapping [HP55, Wil09, Eva09, BCCSZ20] so $\chi(\Gamma_D(T, m)) = |T|$; if $|P| = 2$ ($|T| \equiv 2 \pmod{4}$), Proposition 5.1 gives $\chi > |T|$; if $P \cong C_4$, Theorem 1.1 gives $\chi = 5 > 4$ for $T = C_4$ and Section 6.2 gives $\chi = |T|$ for $T \ncong C_4$; and if $P \cong C_{2^k}$ ($k \ge 3$), Theorem 1.3 gives $\chi = |T|$. $\square$
+
+---
+
+## Verification Note
+
+The finite colorings and bounds for $C_4$ ($m = 2, 4$ and upper bound for even $m \ge 4$), $C_6$, $S_3$, $C_8$, $C_{12}$, $\mathrm{Syl}_2(T) \cong C_8$, and $|T| \equiv 2 \pmod{4}$ are formally verified in Lean 4 (`v4.33.1`) and checked in GAP and Python; the $m \ge 6$ autotopy lower bound for $C_4$, the odd-$q$ semidirect lift, and the $2^k$-doubling step are established by the proofs above and finite certificate checks.
 
 ---
 
