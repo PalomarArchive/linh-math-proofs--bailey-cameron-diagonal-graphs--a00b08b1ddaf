@@ -4,7 +4,7 @@
 **Date:** November 2026  
 **MSC 2020:** 05C15, 20B25, 20D60, 05B15
 
-> **Author & AI Disclosure:** The author is not a professional mathematician. Both the mathematical proof search and this exposition (`NOTE.md` / `NOTE.pdf`) were developed using AI tools and checked against a concise 49-line formal Lean 4 problem specification (`BaileyCameron/Statement.lean`) and standalone computer scripts. Table 1 in Section 1.2 records the exact boundary between theorems mechanically verified in the Lean 4 kernel (`leanchecker` replayed) and theorems established by written mathematical proofs with standalone finite-certificate scripts.
+> **Author & Methodology Note:** The author is not a professional mathematician and used AI-assisted computational search alongside GAP and Lean 4 to obtain these constructions, compiling these working notes (`NOTE.md` / `NOTE.pdf`) around the 49-line formal problem specification in Lean 4 (`BaileyCameron/Statement.lean`) and standalone GAP/Python verifiers. Table 1 in Section 1.2 records the exact boundary between theorems mechanically verified in the Lean 4 kernel (`leanchecker` replayed) and theorems established by written mathematical proofs with standalone finite-certificate scripts.
 
 ---
 
