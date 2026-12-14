@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Chromatic Numbers of Diagonal Graphs Without Complete Mappings: Resolving the Dichotomy in Problem 8.3 of Bailey, Cameron, Praeger, and Schneider"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "In their study of the geometry of diagonal groups (Trans. Amer. Math. Soc. 375 (2022), 5259-5311, Problem 8.3; arXiv:2007.10726), Bailey, Cameron, Praeger, and Schneider asked for the chromatic number chi(Gamma_D(T, m)) of the diagonal graph Gamma_D(T, m) when m >= 2 is even and the finite group T has no complete mapping—specifically, whether the upper bound chi(Gamma_D(T, m)) <= chi(Gamma_D(T, 2)) of their Theorem 7.5(b) is always attained (as holds for T = C_2), or whether it can be strictly improved; in a companion paper (J. Ramanujan Math. Soc. 36 (2021), Section 6; arXiv:2101.02451), Bailey and Cameron conjectured that equality holds for all even m. We resolve the dichotomy of Problem 8.3 in the direction of strict improvement and refute the even-m equality conjecture. Already for T = C_4 (where chi(Gamma_D(C_4, 2)) = 6), an explicit 256-entry proper 5-coloring of Gamma_D(C_4, 4) combined with the folding homomorphism of Theorem 7.6 and an autotopy parity obstruction on n-ary quasigroups of order 4 yields chi(Gamma_D(C_4, m)) = 5 for every even m >= 4. Moreover, when 4 divides |T| and T is not isomorphic to C_4, the Hall-Paige obstruction disappears altogether at m = 4: we prove the complete classification that for every finite group T and every even m >= 4, chi(Gamma_D(T, m)) = |T| if and only if |T| is not congruent to 2 (mod 4) and T is not isomorphic to C_4. When |T| is congruent to 2 (mod 4), a parity-walk invariant forces chi(Gamma_D(T, m)) >= |T| + 1 for all even m >= 2; for both groups of order 6 (C_6 and S_3), we determine chi(Gamma_D(T, 2)) = 8 and chi(Gamma_D(T, m)) = 7 for every even m >= 4."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/bailey-cameron-diagonal-graphs"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24638734"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24638734"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "diagonal graphs"
+  - "diagonal groups"
+  - "chromatic number"
+  - "complete mappings"
+  - "Hall-Paige theorem"
+  - "Latin hypercubes"
+references:
+  - type: article
+    title: "The geometry of diagonal groups"
+    authors:
+      - given-names: "R. A."
+        family-names: "Bailey"
+      - given-names: "Peter J."
+        family-names: "Cameron"
+      - given-names: "Cheryl E."
+        family-names: "Praeger"
+      - given-names: "Csaba"
+        family-names: "Schneider"
+    year: 2020
+    identifiers:
+      - type: other
+        value: "arXiv:2007.10726"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2007.10726"

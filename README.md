@@ -1,62 +1,116 @@
 # Chromatic Numbers of Diagonal Graphs Without Complete Mappings: Resolving the Dichotomy in Problem 8.3 of Bailey, Cameron, Praeger, and Schneider
 
-**Author:** Linh V. H. Le  
-**Typeset Note (PDF):** [`NOTE.pdf`](NOTE.pdf)  
-**Markdown Source:** [`NOTE.md`](NOTE.md)  
-**1-Click Browser Lean 4 Check (`106` lines, `0` imports):** [Open on `live.lean-lang.org`](https://live.lean-lang.org/#codez=PQWghAUAxABASgUwM4HsA2A3AlgOwOYwAuAFgjACJYDGxKhKAtgJ4y4wAKATigEZoIMYADgB0AZhgAKAEIBDLPyaBkAgDCshgm44lXWQjyalAZRo4EWACaaANDABamlCACSDAA4pOhGABkEsnBgAFgBKCAAqGCMUAFdOKmQALhhwgBVOAKQRGABBDU5sgFlZEmzoqhFIsQB2AFYpACYABgaGkNtahtqATiVasQBGAakuXn5BUTFbN2z%2BpoA2EIBuCBh4bJzsuQUEFgAyDmyAKWy1fJQcW3CT%2BHUAmIArAJhi0qiUCqr5xpaB9pgxP0lGJ5sNJEYEFRCFgLjBFiIIjAAOpYQhmJBIZIAA1SMAAvDAVIAQgixUixADE2EFSTEcFZODAGCgLDE0LIGViANRYkIwYiyJAwHAoGBURhufiEMgMWRuNy4PC2JgIbwlGBYwQE6nWVbqwDjwJJAMnAAH1yJJibZQrzACZEMHqAB44TBbQaTWaLTA2iEsbYkIRONRCGgWFh3NxsPgiKQYKlSJ4BDBqiJapIeLyeLE6QiQMAILIeDxOAgMISgjBEgTKYEgnmC0WSwA1BrlgkqMsAddLtcLxZgDbLFdLME7beHQ5HNYgVgAZjA3GWAN6ARuByzGmG4EABfKQAdxgAA8YCwAF6rpe85KjwBJhDAVwAfGCAC%2FImtZjYBL8nxAD4YHuH4%2BBq%2BH54t%2Bh5%2Fg0gFfkeMAPsakHHlOCCzrIaBoGWkizpeZY3tIKDoBeMA4egLZSLOTQwHsByzn85EHOhno0TAs5iGEM4wMhaD1HRyRVnaMDYbhaD4YRaDEZIdFkRRjEwNRkl0c2klMSEvIKcEEAQCQCDxoIKDTsa7GLhhQ78eg26SMQq76VJBL%2BjECD4YAAEQHquba2LOh7WZwtm6n%2BL7vpBMgCSIAQWMaCAAI7GjZCDGlg07TiI7hSMJQV0qFEVRTFcUJW4fIhCIfz5dBT4AX5wFJYFwVpZFnnRbF8WJQF6ApSF4XVbZmX1TlxB5QVDTeU%2B4Gld%2BjVoM1VUZXV2XlU1lWtRNWWJd1IhtIVf5TEN02jbN6U1R1U0jWNc27ZNi15StfUaVpMA6XpKH1Auhk8fUxloKZ5nJOx9Szh5tkOU53FsLUrlOT9CD9c%2BEFlQd21tbVC05dDqVHe1J0I8lMPzZ1uX5T1PXgyVQHDejSM7Sj8ObYdpNw1jiMtVTe2nTjTN9WsYGQ0TFUk7DDNo5zdPc6jFMY8d5NLb1eOs0%2B62E0LXOY%2FtxP8%2FLDWK%2BNItY2LZ1neDQTs7LSvq1NS19aAICEuKkrSrK8r4IKkjkIhuCojCgRJsxbF0jAFhYLIeAXMhMB4BkbjEIKWJuuaRK2G0PrqhHHqhKS4KQtCsJJgVMA5ghs7SFgDwp1gGBkFxRmlvhow5YOkiOYeTDA%2B5UksDeDdMLygDkRFIjl1zAgDARAe9f4keLGITAAASAoqBbKoIMUcoKquFfEX3gBjwM5WGlrYuf51ChdkKvHdbwXRckbSIMgTAnIwKv%2B7D7O3u%2BzkFgPM2kgxDAJbJE25fcJXBJv4ABkTvxgB3V%2By1B4YDAYACiIYAxEKgSCBwxoF90PJhWwJYCSSEPJfWBAEnLYOWkpbOXsfZ4Efg8NCb8P59lCAvH%2BxEAFAJAaAhocD37LUKh3WBLCWHDHgewnhwCYH8LAXw7hBCYCQN1KA3hbDhicOETIiBYi5FCLEc2UR%2FDeTQOkeAjhqjWFKL0Vw%2Fhui1FaKkTg3RKjjGKPYdYhRpi7FaN7v9DeQCMFYKEbgzxNjbA%2BIUX4i%2B%2BjuGENYs4JAk80CeHzPwGAC4GyrlSOuLcUhZBP1XAkm8mSOA%2F15JIAA1quAAciUb%2BKBf4uLFCJT%2BfEYA8XybYRylCMm2DSQ8GBQCbxVI6YA7pGAICm1SbyLExJST8kFMKUUU8pSMmtvPSQ7F1RBEAC4Eg8ujzFJDKNwYdV6XiJLU0ZopSBUHyQgCweVM65lYjwPO0gSJrwOTQ5IwliKkRgGAAkVEGJvI%2BVJeSlEYBkV%2BUxb50l3mfPoipYYwKASgubDCsQ6k4xFkEMKY0VAGDouIIUj6KE0LTlPrISClkCWBB4MSvFjFT5UApahKlgQLCQTAKmW5Uh5xsRgOSml5yGI3IeHc0lZ88FzjLESrlXsDxKUHlFYiPAWBWCoJYMGl0UWiiCMaNFYp3CW2NFsm2BBkgABqx4T2mTPOZkZByCsfMvWwxBbV8kABPAMs5W6n5MfFURLkirwJOyyQq8mh5NXtRf1nog0AgvASOV9KED7m8I%2Bfcdr9xviWLMwgNB%2B58kPDuVE5kHy%2BUgpwacIkHwlULcWoqg1y0loBK%2BatbrZDHweOSh6DybxtjeoZQ%2BO9j7TnwnygV0qaqyqYLqNY7qyBmCkFgGA7TMJ5PeqwGAgCHiRs5WYDqGqEDZQZJIBg3gzLxWGDO1duUx0wCQKGHKABtAdtgp1kTBNGhVSr%2FgPvoqmeVkJX33rIGRCQn6vbfqsG%2BsgwwX7PuA3ZX9YKAOQcVSBmDzY4NfoQ3ZAAug24%2B70CQ3UspIPDlKCO6Xw4RulmrMU0EKaGwN4a%2Fjhq9FIVezFU2cD3NewACYQwE9bYZtfIHV8eII69DbFvDEFTVQAUyA%2BQDJAGbVMwz45RzDaSLAEy6B2hAFU6JfAEDJH8Bm7ge41McqCFptAWAwq2QvSKBgamkDSdtMMbTnBU2kBwAkDltQSAQBc%2BqKgYzUSCkWWWIzSBXKeDs5GZ4V6UAYiwLp9Uhy1BMEUCAQgMSyD%2BkyEXTgSBkLZCzqxeUJzOJitFBKgGgRaj4Sei2XUsVAXgo5ZJIFUaGJtYq615rjKNKBDIggNADnWBfN%2BUSyS0L2sTeazS6bvzevuekrqQbw3GvwoJONg463OUMW27NrbPWowIECM2FbZBGsSDGwxS7U2Dg3a63dw7fXYVndUiqhM05YokCxTitid0T6BCJWVT69KdvA%2F%2B4Kml4OOKg8ZWVSUMAcW%2BuoPk%2Bo5XuWpoKc1zbiPmtpgYlj35%2B3cfzalaDEdQG0NIs0qq4gqIfsWX%2B%2BhQltKvqn3JdDtngQoffhB4KuHvOIen0KcBc9zKiW%2FPJZJCXBJicy4lZJclRPeWHckjS%2BbDFCm%2FJK6jjl4qeV3gfGJIHBJCmG7B6b3k5vJBQ9N9BB8cPLdk6IMOwc8GlXU6umi7LOAkAM9xXS5nZKyLQ7LIKngvDBd0vD%2BoqPYf2cSFF2sNYzKeCdYj7y9P%2FzOXp4kIrybnLs8Z8l3ng4PBts8FL%2BetYxeCQDE5Gn3l22GgN4kmX%2B7YhW9N%2Ba%2FXjPiv7st77%2B3nvDfGPk7d6hj3nvVVUHVQwBoGq6DGlqOi9AOnYlGpgOEyJ6%2ByD31IU%2FZs9QrWn0fFUu1VSXWjrWAjzgghJAMnncRHXnFukP%2BsLRqQb%2FODWHo1%2Foi7%2BjGNuABP%2BzEywMACONKg4L%2BUgd%2BgKeScBIacBbQsBggzEWGZAxAGEuGJGTOZGnE%2BBUghBn20432VGqB8BCBggf%2BD%2BggQBcB6B46jaZARmo8qIsBa8C6ggyQNuzWcBnAvIoM%2BEfc5KqCUyIk7%2BnKghFWE%2B56E6jI1GJ6nBUgi6M6K6a6PAG6dUW6O6Kh3%2B1gWACB1gp6j4gqZAZU5kkgowFgCU%2BSIguA7Sdky0tg9hOAu6rhIkRagkb4YQyefIzBfIj%2BOBt0MOxGIRBBuBoRhBYRIOdOhADOwBEhP%2BtGeS%2Bh9GqRIB1gXoGRSR1gYBvIVA56bGMA16DAhSj6Ug7uiGChTWEGk%2B1RZRTWKGlOP6NR4GlR9R0GbRsKgGL6DRhSyGHRLR1RxADAImaoxAnA56sasgUIaaGayUngasZMGsDIOaPmfhksHhfIbgRYkEwoMo6a5kxAuxYMmxRUrhDItADIZUhxCxgUSxyM1MRsngP4ua1eyeD42xxATQke8x5kixnAyxzxi0vxbxJAFxuAIk5h34EM3GEUN0PA4U3GH4XxuADIMJxUtgrUiJyJCAb4HxWx6JfIDQie34dxAJDxQJTxPMJJEg6xeaMA2xmJj44E8JxouJYUKJkJbh3GkEj4Uw7JnJKJuovAGWbAj4ae2JTQH4g4rB7BZEtMwJtJSpNJgsWBuM%2BUopPA4pgQkpuCCAAwspBI8p3gYIqsap5Mqp9M6pfazM2pupT45e2JDQxpMAppH6FpNpVpXpAsosdpK0AwDp8geple2JYgbpHpAGvpysvMM0cshsi0AZ2sTB2GUBwRpGkRaEZG2ZWZQoKA1UmQDOae6Y1E5e6YiKqZZAVARSHBgoT%2BZkj%2B7py6F6eShYnK9ZZcUgmgq4%2BhhYIQeIVAeS0myQb%2B4WPASAA5Q5q4qYDIkuk5Q61mbuWhcUOhYYoO5kFhfZAhUg45C5php8mJkxIw3ANhZRrhjhPULhUJfIH4kgmgIgPugoyAIgSATADADAvh%2Fhx8FgtZD%2BF6lWXZjZq4DIgCC5ZkjKyQgoBIjKl8O5s5HZyh95TZ25U5w5nZY51gE5aFM5E5h2l8%2FZi5ZAy51Ma5uxG5kExAqFu5WF%2B5ZhlFu61hthF53GV5TJxJkglxT4FgtgTFsaYmjKxAPhd5D5T53GWQb5H5X5xR16NZTWT6nR6YZEGeCAA2uCclZEdRwxdkOehe3GA2bJGlPRVROljele%2Bl3Ggpcl7RvRUGpZelhp3GhltZwwzRfRplww5ljlCAVltZgxtlaG6YzYXlp2UwHxv58lYKAVr6Qx7lSlnKwwql3GuCEVmlH6JlbZilul5eFlCAbJqVsKbldlsVxVZlEgSVPltgEV7RCl2lmVdVCVDliV%2BVLlsKWlcVJVgVjVXliVgpEVgxtVHV0VIGelIVll4xYmVAEmUmgoVFsm8m05AAovuBKNQOwesiAMdv6CwLseUj2bUFpmvgGJGDpHHKaJHJaN6FIAMN8KQIeGFuqAslhVdZ2DdeIWHDbtYOcjyIVlciPEZgOKXNeDACUt4NATWGsJIOyk0PuE0GIEEKSQMM0AjXDc0IMICvuGIA0AMCjUEEMEEFjXjc0BjXjWIL8WTaSU0Hjb8BIDDQ0EEL8QjQMGTUjaTQjV%2BVDWWDDfDQMFTRTbzfDS0ATSTb8DTdjQzczS0BjZTQTTjU0FTaSQzejTDazVjXDTjYMIjc0BzdDfuEjQrerVTUjZrWRDDYzWIPDcjSzWjVzZjUzWLczaTVLTDUrdjWTQTfTfLaTTrbbUTfzQjTzXLc2HTQTeTS0BTQzW7RjbzQjfTYMPbZrbberbLc0HLWrYMLfBesQIDcDcDaDc%2FmhOyvMGRLUN8J0MEEIHkuykEGWAzQCN8FjVXWWA0EIJ6M3Y%2BosGymWEjcIMEPAUQhkDuBQhkk8iDWqFXA%2FigEPV4votRJ%2BPPVnWWMYgIsveIhRAcAMLUNPgmIPeqmgGDX9oHoKkDnHqDhzqfZDrSvHgypBO5bAbINPU9TwNYFQF9byI6DVtITKhPtpUQo%2FW%2FJ%2FKPXVoOI%2BLvTArYDdO5cCUQXmTEURjmTAyEaFg%2FXvd4DgryDYhgwolg2YgSaxGkhYDnevLnQOL6oXVzWCshk3ZQ7CoGl3fRLTdJNQ4w%2BBmEO9oIEPRyb9vhsfVfWfXw5faHrDpBAjgAyaSg6klhS%2FW%2FeeiSqfNBcNCbgBebm%2FL8mA5IOOdI%2BcspLRBzgSIKCo3wRI09eFq%2FdozRB8bwXiPo%2Fbh0mo8Y7IFI%2BFuY7JI7sow%2BKo%2BI4%2FY48%2Fa%2FZOTo7ufiASGRIY%2FY94xYIQwBY42xBE2WIKM%2FTE5E4KK%2FYk3E17EpF%2Fa7lGp0dvYIK1AQ4DY5IKCgm4oKJfA3AUwBSgtk7%2FewzAMeJU8kDXGvLYGROU4PNU5yjk7k2qrquqmpsvqvlEhkIlskNvkdZlsQg%2FE%2FGWMfgSI%2BEPa5Kfj41ox%2BI%2BLIAAORYVbNUBbMWAbNrPEBmB2pX4YFCgIB3ILi1xrxvT7gsDJCHiAKtwznuQEjPOfLITDaDjJStTTifMgnkX0UWF3PdkIm6RIlcl2RnN%2BgIAIydlthroINwOB5Iuot5mcMoCFKyDpgFG8g8pIANY4D%2BgiikBhRuYBGTEP0gUONSNmPSHqObPbMv17MbNrpij4CcA5CcAEBVgiAYAByku6jxAzV8jgnmSgPFrWBeFSvFqolPjSsKuytFQStoAyuqteFysqtqtquavhZ8hIAElrAADt35mB6Z%2Bsypgs1pfpNMMZiZcZW0CZKx%2B0MLOUmzSkTMBUXrrG7GZgAqh5lFU6gGSAMQE53gCArGxa%2FwyUfzQ20UngE1fIU13G%2B4sx3gmhpFZgRsNKlLO4uoJr8hVFokdrzrKsfMlrPp5blptrVb3pNMrrnKrLmpXrZ0PrJRfroOR5Qb0aIbYb3Gkbgkm8gUsbDmHJnAibVFqaMxcxGbm6Wbi0Obg9%2BbprSbxbtbNrCs67sZFr1bLrUoOUuzHrLby0bb16HbQL34RzxcPbobfo%2Fb7pUbQ7TUI78b47omSbU7qbM7K5uk87XUi7D9y7hb5r1r27oH9ru5%2B7XsTbzMp757AbFh3bLAvbd7EbD7g7BEw7%2FzY7E7yb076bP7ZFq7uby7DhBcsIocYryVTlqaZHO8sIeVVHjHPltHOA28qcgQPlTH5VQQqaKH4bzVll3GvHK7RbVcJbALkHsLrZKZyeMl8HgQPxgb17LAMlPxtgDTsTGnBT2nWn9TBT6G0bWHcbY7tgXG%2BTen5nEUOnMAVnekln7JBn77k7Kbab66mb26C7gRD9BJgykgPKk8DANyZgjKRYqAaAMQHHZIro51CcUqtoDoToLoRosXymXoP1lyPTGYtIIUwo8RyEO4sgTAfuJQupZyq4xq48ESZqs8%2Bqgixq4zwzkz%2B%2BZCR%2BgijXu%2BUzB%2B5CvEFYuoZ%2B6qmqZquqFqiovT8%2Bi%2B8RK%2BLmmWtgs%2BfTMUfu03EzumBJUAuxuAqo%2B4MIDA8TmYuXS%2BBXRXJXhAZXFgEAQAA) · [`platter/PlaygroundZeroImport.lean`](platter/PlaygroundZeroImport.lean)  
-**1-Click Browser GAP Check (`8` lines):** [Open on `sagecell.sagemath.org`](https://sagecell.sagemath.org/?q=tqclir&autoeval=true) · [`platter/verify_gap.g`](platter/verify_gap.g)  
-**Zero-Dependency Python Verifiers:** [`platter/verify_diagonal.py`](platter/verify_diagonal.py) (`27` lines) · [`scripts/verify_full.py`](scripts/verify_full.py) (full suite)  
-**Lean 4 Problem Statement (`49` lines):** [`BaileyCameron/Statement.lean`](BaileyCameron/Statement.lean) (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`)  
-**Lean 4 Formal Proofs:** [`BaileyCameron/Proof.lean`](BaileyCameron/Proof.lean) · [`AllEven.lean`](BaileyCameron/AllEven.lean) · [`ExactChi5.lean`](BaileyCameron/ExactChi5.lean) · [`C8CliqueBound.lean`](BaileyCameron/C8CliqueBound.lean) · [`CompleteTheory.lean`](BaileyCameron/CompleteTheory.lean) · [`SpecSanity.lean`](BaileyCameron/SpecSanity.lean)
+**Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24638734](https://doi.org/10.5281/zenodo.24638734)  
+**Source Problem:** [arXiv:2007.10726](https://arxiv.org/abs/2007.10726)  
+**Read:** [Overview](SKETCH.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-## Overview
+In their study of the geometry of diagonal groups (Trans. Amer. Math. Soc. 375 (2022), 5259-5311, Problem 8.3; arXiv:2007.10726), Bailey, Cameron, Praeger, and Schneider asked for the chromatic number chi(Gamma_D(T, m)) of the diagonal graph Gamma_D(T, m) when m >= 2 is even and the finite group T has no complete mapping—specifically, whether the upper bound chi(Gamma_D(T, m)) <= chi(Gamma_D(T, 2)) of their Theorem 7.5(b) is always attained (as holds for T = C_2), or whether it can be strictly improved; in a companion paper (J. Ramanujan Math. Soc. 36 (2021), Section 6; arXiv:2101.02451), Bailey and Cameron conjectured that equality holds for all even m. We resolve the dichotomy of Problem 8.3 in the direction of strict improvement and refute the even-m equality conjecture. Already for T = C_4 (where chi(Gamma_D(C_4, 2)) = 6), an explicit 256-entry proper 5-coloring of Gamma_D(C_4, 4) combined with the folding homomorphism of Theorem 7.6 and an autotopy parity obstruction on n-ary quasigroups of order 4 yields chi(Gamma_D(C_4, m)) = 5 for every even m >= 4. Moreover, when 4 divides |T| and T is not isomorphic to C_4, the Hall-Paige obstruction disappears altogether at m = 4: we prove the complete classification that for every finite group T and every even m >= 4, chi(Gamma_D(T, m)) = |T| if and only if |T| is not congruent to 2 (mod 4) and T is not isomorphic to C_4. When |T| is congruent to 2 (mod 4), a parity-walk invariant forces chi(Gamma_D(T, m)) >= |T| + 1 for all even m >= 2; for both groups of order 6 (C_6 and S_3), we determine chi(Gamma_D(T, 2)) = 8 and chi(Gamma_D(T, m)) = 7 for every even m >= 4.
 
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- **Size.** 13 Lean modules (5,190 lines total), including the 50-line standalone specification [`Challenge.lean`](Challenge.lean).
 
-This repository resolves the dichotomy in **Problem 8.3** of R. A. Bailey, Peter J. Cameron, Cheryl E. Praeger, and Csaba Schneider, *"The geometry of diagonal groups"*, *Transactions of the American Mathematical Society* **375** (2022), 5259–5311 (`doi:10.1090/tran/8507`, `arXiv:2007.10726`), in the direction of strict improvement, and refutes the accompanying even-$m$ equality conjecture in Section 6 of R. A. Bailey and P. J. Cameron, *"The diagonal graph"*, *Journal of the Ramanujan Mathematical Society* **36** (2021), 353–361 (`arXiv:2101.02451`):
+## What is proved
 
-1. **Minimal Witness on $C_4$ (`BaileyCameron/Proof.lean`, `AllEven.lean`, `ExactChi5.lean`, Section 4 of `NOTE.pdf`):** The cyclic group $C_4$ has no complete mapping and satisfies $\chi(\Gamma_D(C_4, 2)) = 6$, whereas an explicit $256$-entry proper $5$-coloring of $\Gamma_D(C_4, 4)$ together with the Theorem 7.6 folding homomorphism and an autotopy $4$-cycle parity obstruction on order-$4$ multiary quasigroups (via Krotov–Potapov, 2009) yields $\chi(\Gamma_D(C_4, m)) = 5$ for **every** even $m \ge 4$.
-2. **Clique-Bound Collapse for $4 \mid |T|$, $T \ncong C_4$ (`C8CliqueBound.lean`, `CompleteTheory.lean`, Section 6 of `NOTE.pdf`):** Whenever $T$ has cyclic Sylow $2$-subgroups of order $2^k \ge 4$ and $T \ncong C_4$, the Hall–Paige obstruction vanishes at $m = 4$: $\chi(\Gamma_D(T, m)) = |T|$ for **every** integer $m \ge 3$ (both odd and even). Consequently, for all finite groups $T$ and all even $m \ge 4$,
-   $$\chi(\Gamma_D(T, m)) = |T| \quad \Longleftrightarrow \quad |T| \not\equiv 2 \pmod{4} \;\text{ and }\; T \ncong C_4.$$
-3. **Dimension-Free Lower Bound for $|T| \equiv 2 \pmod{4}$ and Exact Values at $|T| = 6$ (`AllEven.lean`, `CompleteTheory.lean`, Section 5 of `NOTE.pdf`):** When $|T| \equiv 2 \pmod{4}$, a parity-walk invariant forces $\chi(\Gamma_D(T, 2)) \ge |T| + 2$ and $\chi(\Gamma_D(T, m)) \ge |T| + 1$ for every even $m \ge 2$. For both groups of order $6$ ($C_6$ and $S_3$), $\chi(\Gamma_D(T, 2)) = 8$ while $\chi(\Gamma_D(T, m)) = 7$ for every even $m \ge 4$. Whether $\chi(\Gamma_D(T, m)) = |T| + 1$ holds for all even $m \ge 4$ when $|T| \equiv 2 \pmod{4}$ and $|T| \ge 10$ (starting with $C_{10}$ and $D_{10}$) remains open.
+The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (50 lines, SHA-256 `d887d6f941ae4ce7…`), which imports only Mathlib and contains the definitions, sanity anchors, and target theorem statement(s). What a human reviewer must check is only `Challenge.lean` and the Mathlib definitions it uses; Lean's kernel checks everything else.
 
-## Lean 4 vs. Written-Proof Verification Scope
+| declaration | role | module |
+|---|---|---|
+| `BaileyCameronPraegerSchneider200710726P83.bound_not_always_attained` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 
-Every Lean 4 module builds against [`BaileyCameron/Statement.lean`](BaileyCameron/Statement.lean), uses only standard axioms `{propext, Classical.choice, Quot.sound}` (`0` `sorry`, `0` `native_decide`), and passes standalone C++ kernel replay via `leanchecker`.
+**Dictionary to the paper:**
 
-| Result | Mathematical Statement | Lean 4 + `leanchecker` | Written Proof / Script |
-| :--- | :--- | :--- | :--- |
-| **Spec Anchors** | [BCPS22] Thms 7.5(a,b), 7.6, Paige ($\Rightarrow$), $C_2$, $C_3$, $\chi(C_4,2)=6$ | **Yes** (`SpecSanity.lean`) | Secs. 1–2; `verify_full.py` |
-| **Dichotomy Target** | $\neg\mathrm{BoundAlwaysAttained}$ via $T = C_4, m = 4$ ($5 < 6$) | **Yes** (`Proof.lean`) | Sec. 2; `verify_gap.g` |
-| **$C_4$ Upper & $m=4$** | $\chi(C_4, m) \le 5$ (even $m \ge 4$) and $\chi(C_4, 4) = 5$ | **Yes** (`AllEven`, `ExactChi5`) | Secs. 2–3 (Clebsch proof) |
-| **$C_4$ Lower ($m \ge 6$)** | $\chi(C_4, m) \ge 5$ for all even $m \ge 6$ | **No** (hand proof) | Sec. 4 ([KP09] parity) |
-| **$|T| \equiv 2\;(4)$ & $|T|=6$** | $\chi(T, m) \ge |T|+1$ (even $m$); $\chi(C_6, m) = \chi(S_3, m) = 7$ ($m \ge 4$) | **Yes** (`AllEven`, `CompleteTheory`) | Sec. 5; `verify_full.py` |
-| **$\mathrm{Syl}_2(T) \cong C_8$** | $\chi(C_8, 2) = 10$ and $\chi(T, m) = |T|$ for all $m \ge 3$ when $\mathrm{Syl}_2(T) \cong C_8$ | **Yes** (`CompleteTheory`) | Sec. 6.1; `verify_diagonal.py` |
-| **$P \cong C_4,\; T \ncong C_4$** | $\chi(T, m) = |T|$ for $m \ge 3$ ($C_{12}$ in Lean; general $K \rtimes C_4$ by hand) | **$C_{12}$ Yes** (`CompleteTheory`) | Sec. 6.2 ($q=3,5$ lift) |
-| **$P \cong C_{2^k}$ ($k \ge 4$)** | $\chi(T, m) = |T|$ for all $m \ge 3$ via $\mathbb{Z}_n \to \mathbb{Z}_{2n}$ doubling | **No** (hand proof) | Sec. 6.3 ($S_8 \to S_{16} \to \dots$) |
+| Lean | Paper |
+|---|---|
+| `BaileyCameronPraegerSchneider200710726P83.diagGraph` | Diagonal graph Γ_D(T, m) on vertex set T^m with single-coordinate-change and left-diagonal-shift edges (arXiv:2007.10726v2, Section 7.1) |
+| `BaileyCameronPraegerSchneider200710726P83.HasCompleteMapping` | Existence of a complete mapping φ : T → T such that both φ and x ↦ x · φ(x) are bijections (Section 7.2, Definition 7.3) |
+| `BaileyCameronPraegerSchneider200710726P83.BoundAlwaysAttained` | Attainment branch of Problem 8.3: ∀ finite group T without a complete mapping and even m ≥ 2, χ(Γ_D(T, m)) = χ(Γ_D(T, 2)) |
+| `BaileyCameronPraegerSchneider200710726P83.bound_not_always_attained` | Negative resolution of the dichotomy in Problem 8.3 (Theorem 1.1 witness at T = C_4, m = 4: χ(Γ_D(C_4, 4)) ≤ 5 < 6 ≤ χ(Γ_D(C_4, 2))) |
+| `BaileyCameronPraegerSchneider200710726P83.AllEven.bound_fails_for_every_even` | Strict improvement χ(Γ_D(C_4, m)) ≤ 5 < 6 = χ(Γ_D(C_4, 2)) for every even m ≥ 4 via Theorem 7.6 folding |
+| `BaileyCameronPraegerSchneider200710726P83.c4_four_chromaticNumber_eq_five` | Exact chromatic number χ(Γ_D(C_4, 4)) = 5 (Proposition 3.2 / Clebsch graph obstruction) |
+| `BaileyCameronPraegerSchneider200710726P83.chromaticNumber_C6_even_ge_four` | Exact value χ(Γ_D(C_6, m)) = 7 for all even m ≥ 4 (Theorem 1.2) |
+| `BaileyCameronPraegerSchneider200710726P83.chromaticNumber_S3_even_ge_four` | Exact value χ(Γ_D(S_3, m)) = 7 for all even m ≥ 4 (Theorem 1.2) |
+| `BaileyCameronPraegerSchneider200710726P83.chromaticNumber_of_syl2_C8` | Clique-bound collapse χ(Γ_D(T, m)) = |T| for all m ≥ 3 whenever Syl_2(T) ≅ C_8 (Theorem 1.3) |
+| `BaileyCameronPraegerSchneider200710726P83.chromaticNumber_C12_ge_three` | Clique-bound collapse χ(Γ_D(C_12, m)) = 12 for all m ≥ 3 (Theorem 1.3 base case for Syl_2(T) ≅ C_4) |
 
-## Reproducing the Verification
+**Scope:** Proves ¬ BoundAlwaysAttained: there exists a finite group T without a complete mapping (T = C_4) and an even integer m >= 2 (m = 4) such that chi(Gamma_D(T, m)) != chi(Gamma_D(T, 2)) (specifically chi(Gamma_D(C_4, 4)) <= 5 < 6 <= chi(Gamma_D(C_4, 2))). Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice). Companion modules under BaileyCameron/ additionally mechanize specification anchors, chi(Gamma_D(C_4, m)) <= 5 for all even m >= 4, chi(Gamma_D(C_4, 4)) = 5, the |T| ≡ 2 (mod 4) obstruction, exact values for C_6 and S_3, clique-bound collapse for every group with Syl_2(T) ≅ C_8, and C_12.
 
-### 1. Instant Zero-Dependency Checks (`GAP`, `Python 3`, or Zero-Import `Lean 4`)
+**Mechanization boundary:** The main negative resolution ¬ BoundAlwaysAttained (via T = C_4, m = 4) is verified in Challenge.lean / Solution.lean by lake build and Comparator (–paranoid) using only standard Lean axioms. Companion modules under BaileyCameron/ additionally mechanize source-paper specification anchors (SpecSanity.lean), the all-even C_4 upper bound and general |T| ≡ 2 (mod 4) lower bound (AllEven.lean), exact χ(Γ_D(C_4, 4)) = 5 (ExactChi5.lean), χ(Γ_D(C_8, 4)) = 8 (C8CliqueBound.lean), and exact sequences for C_6, S_3, Syl_2(T) ≅ C_8, and C_12 (CompleteTheory.lean). Three further results in NOTE.pdf remain prose-only: the lower bound χ(Γ_D(C_4, m)) ≥ 5 for even m ≥ 6 (via Krotov-Potapov 2009), the general K ⋊ C_4 (|K| ≥ 3 odd) fiber lift, and the doubling construction for Syl_2(T) ≅ C_{2^k} with k ≥ 4.
+
+See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
+
+## Verification status
+
+| check | result |
+|---|---|
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=13 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Frozen specification digests | `Challenge.lean` `d887d6f941ae4ce7…`, `Defs.lean` `e63e687e361af70a…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
+| Companion computational sanity check | PASS — [`scripts/verify_full.py`](scripts/verify_full.py) (finite/numerical checks accompanying the paper proof, not a formal proof; Python 3 standard library only). |
+
+## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
+- **Python 3.10+:** Standard library only (no third-party packages required).
 
 ```bash
-gap -q < platter/verify_gap.g
-python3 platter/verify_diagonal.py
-python3 scripts/verify_full.py
-lean platter/PlaygroundZeroImport.lean
-```
-
-### 2. Full Mathlib `v4.33.1` Build + `leanchecker` Kernel Replay
-
-Requires [`elan`](https://github.com/leanprover/elan) (`leanprover/lean4:v4.33.1`):
-
-```bash
-lake exe cache get
+git clone https://github.com/linh-math-proofs/bailey-cameron-diagonal-graphs
+cd bailey-cameron-diagonal-graphs
+lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
-for mod in Statement Proof AllEven ExactChi5 C8CliqueBound CompleteTheory SpecSanity; do
-  lake env leanchecker "BaileyCameron.${mod}"
-done
+lake env lean --stdin <<< $'import Solution\n#print axioms BaileyCameronPraegerSchneider200710726P83.bound_not_always_attained'
+lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
+python3 scripts/verify_full.py
 ```
+
+## Repository layout
+
+| path | what |
+|---|---|
+| [`SKETCH.pdf`](SKETCH.pdf) / [`SKETCH.tex`](SKETCH.tex) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`NOTE.pdf`](NOTE.pdf) | Complete self-contained Research Note (PDF and LaTeX source) |
+| [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
+| [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
+| [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
+| [`BaileyCameron/AllEven.lean`](BaileyCameron/AllEven.lean), [`BaileyCameron/C8CliqueBound.lean`](BaileyCameron/C8CliqueBound.lean), [`BaileyCameron/CompleteTheory.lean`](BaileyCameron/CompleteTheory.lean), [`BaileyCameron/ExactChi5.lean`](BaileyCameron/ExactChi5.lean), [`BaileyCameron/Proof.lean`](BaileyCameron/Proof.lean), [`BaileyCameron/SpecSanity.lean`](BaileyCameron/SpecSanity.lean), +4 more | Supporting Lean 4 proof modules |
+| [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
+| [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
+| [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
+| [`scripts/verify_full.py`](scripts/verify_full.py) | Independent standalone verification script(s) |
+| [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
+
+## Trust base
+
+You trust:
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
+- [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
+
+All proof modules are compiled from source and checked by Lean's kernel.
+
+## Notes
+
+- **AI assistance.** The proof search, computational verification, Lean formalization, and exposition were developed with extensive assistance from AI language models. AI systems are not authors; the author takes full responsibility for the released work.
 
 ## License
 
-Apache-2.0 (see [`LICENSE`](LICENSE)).
+This repository is licensed under the Apache License, Version 2.0 (SPDX: `Apache-2.0`); see [`LICENSE`](LICENSE).
+
+## Citation
+
+Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@misc{le_2026_bailey_cameron_diagonal_graphs,
+  author       = {Linh V. H. Le},
+  title        = {Chromatic Numbers of Diagonal Graphs Without Complete Mappings: Resolving the Dichotomy in Problem 8.3 of Bailey, Cameron, Praeger, and Schneider},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24638734},
+  url          = {https://doi.org/10.5281/zenodo.24638734}
+}
+```

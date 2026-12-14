@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Chromatic numbers of diagonal graphs for even m (Problem 8.3)}, pdfauthor={Linh V. H. Le}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+
+\newcommand{\sq}[4]{%
+  \tikz[baseline=(M.center)]{%
+    \node[draw=black!35,fill=black!3,rounded corners=2.5pt,inner sep=3.2pt,font=\footnotesize] (M) {%
+      $\renewcommand{\arraystretch}{0.92}\begin{array}{@{}c@{\;\;}c@{\;\;}c@{\;\;}c@{}}#1\\#2\\#3\\#4\end{array}$%
+    };%
+  }%
+}
+
+\begin{document}
+
+{\large\textbf{Chromatic numbers of diagonal graphs for even $m$ (Problem 8.3)}}\\[2pt]
+Linh V. H. Le
+
+In $\Gamma_D(T, m)$ on $T^m$, the even-$m$ bound $\chi(T, m) \le \chi(T, 2)$ of Theorem~7.5(b) is strict already at $T = C_4$, and collapses to $|T|$ whenever $4 \mid |T|$ and $T \ncong C_4$. For every finite group $T$ and even $m \ge 4$:
+\[
+  \setlength{\fboxsep}{5pt}
+  \boxed{\chi(T, m) = |T| \quad \Longleftrightarrow \quad |T| \not\equiv 2 \pmod{4} \;\text{ and }\; T \ncong C_4.}
+\]
+
+\begin{enumerate}[leftmargin=*,itemsep=7pt,topsep=1pt]
+\item \textbf{$T = C_4$: $\chi(C_4, m) = 5 < 6 = \chi(C_4, 2)$ for even $m \ge 4$.}
+Write $C_4 = \mathbb{Z}_4 = \{0,1,2,3\}$ additively, and define $c : \mathbb{Z}_4^4 \to \{0,1,2,3,4\}$ on $t_3 \in \{0,1\}$ (rows $t_2 = 0,\dots,3$, columns $t_4 = 0,\dots,3$) by
+\[
+  \begin{array}{@{}r@{\;\;}c@{\quad}c@{\quad}c@{\quad}c@{}}
+    & \scriptstyle t_1 = 0 & \scriptstyle t_1 = 1 & \scriptstyle t_1 = 2 & \scriptstyle t_1 = 3 \\[2pt]
+    {\small t_3 = 0:} &
+    \sq{0&3&4&2}{3&2&1&4}{4&1&3&0}{2&4&0&1} &
+    \sq{3&4&1&0}{4&0&2&1}{2&3&0&4}{1&2&4&3} &
+    \sq{1&2&0&4}{0&1&4&3}{3&4&2&1}{4&0&3&2} &
+    \sq{4&1&2&3}{2&4&3&0}{1&0&4&2}{0&3&1&4} \\
+    \noalign{\vskip 4.5pt}
+    {\small t_3 = 1:} &
+    \sq{3&1&2&0}{2&0&4&1}{1&3&0&2}{4&2&1&3} &
+    \sq{4&3&0&2}{0&2&1&3}{3&1&4&0}{2&0&3&1} &
+    \sq{2&0&3&1}{3&4&2&0}{0&2&1&3}{1&3&0&4} &
+    \sq{0&2&1&4}{1&3&0&2}{2&4&3&1}{3&1&2&0}
+  \end{array}
+\]
+and $c([t_1, t_2, t_3 + 2, t_4 + 2]) = c([t_1, t_2, t_3, t_4])$. All $320$ lines of $\Gamma_D(C_4, 4)$ are rainbow, and $[t_1,\dots,t_m] \mapsto [t_1 - t_2 + t_3, t_4, \dots, t_m]$ (Theorem~7.6) gives $\chi(C_4, m) \le 5 < 6 = \chi(C_4, 2)$ for even $m \ge 4$. Conversely, any $4$-coloring class $S \subseteq \mathbb{Z}_4^m$ gives an order-$4$ MDS code $\{x \in \mathbb{Z}_4^{m+1} : [x_1 - x_{m+1}, \dots, x_m - x_{m+1}] \in S\}$ with autotopy $(+1,\dots,+1)$; via Krotov--Potapov, every autotopy of an order-$4$ MDS code has an even number of $4$-cycles, forcing $m + 1$ even.
+
+\item \textbf{Collapse to $|T|$ when $4 \mid |T|$ and $T \ncong C_4$ ($C_8$ drops $10 \to 8$).}
+For $C_8 = \mathbb{Z}_8$, $\chi(C_8, 2) = 10$ ($\alpha \le 7$ on $64$ vertices), while on $\Gamma_D(C_8, 4)$ setting $\tau = (t_2 \bmod 2,\, t_4 \bmod 4)$ and $c(t) \equiv t_1 - \varphi_\tau(t_2 + t_3 + t_4 \bmod 8) \pmod{8}$ with $\varphi_\tau \in \mathrm{Sym}(\mathbb{Z}_8)$ (written $\varphi_\tau(0)\cdots\varphi_\tau(7)$) given by
+\[
+  \begin{aligned}
+    \varphi_{(*,0)} &= \mathtt{06413527}, &\quad \varphi_{(0,1)} &= \mathtt{02165437}, &\quad \varphi_{(0,2)} &= \mathtt{34105267}, \\[-2pt]
+    \varphi_{(*,3)} &= \mathtt{41352067}, &\quad \varphi_{(1,1)} &= \mathtt{02365417}, &\quad \varphi_{(1,2)} &= \mathtt{32105467}
+  \end{aligned}
+\]
+makes all $2{,}560$ lines rainbow, so $\chi(C_8, m) = 8$ ($m \ge 3$). If $\mathrm{Syl}_2(T)$ is non-cyclic, Hall--Paige already gives $\chi(T, m) = \chi(T, 2) = |T|$. Otherwise $\mathrm{Syl}_2(T) \cong C_{2^k}$ ($k \ge 2$), so Burnside's normal $2$-complement theorem writes $T = K \rtimes C_{2^k}$ ($|K|$ odd); for $k \ge 3$, doubling $c^{-1}(0) \subseteq \mathbb{Z}_8^4$ gives $\chi(C_{2^k}, 4) = 2^k$, and submultiplicativity $\chi(T, m) \le \chi(T/K, m)\chi(K, m) = |T|$ closes the case (while $k = 2$, $|K| \ge 3$ follows by a direct $m = 4$ fiber lift over $C_4$).
+
+\item \textbf{Obstruction for $|T| \equiv 2 \pmod{4}$ ($\chi(T, m) \ge |T| + 1$).}
+Let $|T| = 2k$ ($k$ odd) and $m \ge 2$ be even. Left multiplication by an involution has odd sign ($k$ transpositions), giving a homomorphism $\phi : T \to \mathbb{Z}_2$. For any line transversal $S \subseteq T^m$, the counts $s_p = |\{t \in S : \phi(t) = p\}|$ ($p \in \mathbb{Z}_2^m$) satisfy $s_p + s_{p + \varepsilon_i} = k^{m-1}$ along $\varepsilon_i = e_i$ ($1 \le i \le m$) and $\varepsilon_0 = (1,\dots,1)$; walking the odd $(m+1)$-cycle $\sum_{i=0}^m \varepsilon_i = 0$ gives $2s_p = k^{m-1}$, impossible. Hence $\chi(T, m) \ge |T| + 1$ (with $\chi(C_6, m) = \chi(S_3, m) = 7 < 8 = \chi(T, 2)$ for even $m \ge 4$; exact $\chi(T, m)$ for $2k \ge 10$ remains open). \hfill $\square$
+\end{enumerate}
+
+\end{document}
