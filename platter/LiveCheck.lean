@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # 1-Click Zero-Import Check: Diagonal Graph Disproof (Bailey–Cameron–Praeger–Schneider Problem 8.3)
 * Group `C₄ = Z₄`: no complete mapping (`c4_no_complete_mapping`), `χ(Γ_D(C₄, 2)) > 5` (`c4_m2_not_5_colorable`),
@@ -47,3 +51,5 @@ theorem c4_m4_5_colorable :
 #print axioms c4_no_complete_mapping
 #print axioms c4_m2_alpha_le_3
 #print axioms c4_m4_5_colorable
+
+end

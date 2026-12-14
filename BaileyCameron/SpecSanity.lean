@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # Specification Sanity & Source-Paper Anchor Theorems (`arXiv:2007.10726v2`)
@@ -243,7 +247,7 @@ theorem anchor4_c4_three_chromaticNumber :
 
 /-! ### Anchor 5: Theorem 7.6 Homomorphism & Theorem 7.5(b) Bound (`χ(T, m) ≤ χ(T, 2)`) -/
 
-private def stepDown {T : Type} [Group T] {m : ℕ} (t : Fin (m + 3) → T) : Fin (m + 1) → T :=
+def stepDown {T : Type} [Group T] {m : ℕ} (t : Fin (m + 3) → T) : Fin (m + 1) → T :=
   Fin.cons (t ⟨0, by omega⟩ * (t ⟨1, by omega⟩)⁻¹ * t ⟨2, by omega⟩)
     (fun k : Fin m => t ⟨k.val + 3, by omega⟩)
 
@@ -520,3 +524,5 @@ theorem anchor6_c4_two_chromaticNumber :
 end Anchors
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

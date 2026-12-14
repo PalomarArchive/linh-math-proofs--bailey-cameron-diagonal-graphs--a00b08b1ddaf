@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # All Even Dimensions `m ≥ 4` for `C₄` and the General `|T| ≡ 2 (mod 4)` Obstruction
@@ -723,3 +727,5 @@ export AllEven (fold foldHom chromaticNumber_fold_le colorable_five_of_even
   not_colorable_card_of_two_mul_odd card_lt_chromaticNumber_of_two_mul_odd)
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

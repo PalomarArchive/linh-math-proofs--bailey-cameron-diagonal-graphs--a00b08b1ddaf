@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Chromatic Number of Diagonal Graphs (`arXiv:2007.10726v2`, Problem 8.3)
@@ -45,3 +49,5 @@ def BoundAlwaysAttained : Prop :=
     (diagGraph T m).chromaticNumber = (diagGraph T 2).chromaticNumber
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

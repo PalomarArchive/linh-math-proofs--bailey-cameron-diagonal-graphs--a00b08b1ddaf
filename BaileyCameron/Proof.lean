@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # Disproof of `BoundAlwaysAttained` (`arXiv:2007.10726v2`, Problem 8.3)
@@ -207,3 +211,5 @@ theorem bound_not_always_attained : ¬ BoundAlwaysAttained := by
   exact not_colorable_five (SimpleGraph.chromaticNumber_le_iff_colorable.mp h2)
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

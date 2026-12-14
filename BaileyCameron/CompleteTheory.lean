@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # Unified Formal Theory & Exact Chromatic Sequences (`arXiv:2007.10726v2`, Problem 8.3)
@@ -994,7 +998,7 @@ private lemma encS3_inj : Function.Injective encS3 := by decide
 private lemma pairS3_ne : ∀ p q : S3, p ≠ q → (p 2, sbitS3 p) ≠ (q 2, sbitS3 q) := by decide
 
 def tblS3_2 : ℕ := 317896308961875702989823042569864
-def colS3_2 (a b : S3) : ℕ := tblS3_2 / 8 ^ (6 * (encS3 a).val + (encS3 b).val) % 8
+private def colS3_2 (a b : S3) : ℕ := tblS3_2 / 8 ^ (6 * (encS3 a).val + (encS3 b).val) % 8
 
 private lemma chk_s3_2_0 : ∀ a a' b : S3, a ≠ a' → colS3_2 a b ≠ colS3_2 a' b := by decide +kernel
 private lemma chk_s3_2_1 : ∀ a b b' : S3, b ≠ b' → colS3_2 a b ≠ colS3_2 a b' := by decide +kernel
@@ -1536,3 +1540,5 @@ export CompleteTheory (
 )
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

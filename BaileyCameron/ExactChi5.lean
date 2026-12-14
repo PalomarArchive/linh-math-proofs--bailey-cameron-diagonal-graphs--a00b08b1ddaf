@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # Exact Chromatic Number `χ(Γ_D(C₄, 4)) = 5` (`arXiv:2007.10726v2`, Problem 8.3)
@@ -926,3 +930,5 @@ theorem ExactChi5.bound_not_always_attained : ¬ BoundAlwaysAttained := by
   exact not_c4_two_colorable_five (SimpleGraph.chromaticNumber_le_iff_colorable.mp hle4)
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

@@ -1,4 +1,8 @@
-import BaileyCameron.Statement
+module
+
+public import BaileyCameron.Statement
+
+@[expose] public section
 
 /-!
 # Clique-Bound Collapse at `T = C₈`, `m = 4`: `χ(Γ_D(C₈, 4)) = 8 = |C₈|`
@@ -770,3 +774,5 @@ theorem bound_not_always_attained_C8 : ¬ BoundAlwaysAttained := by
   exact not_colorable_eight_m2 (SimpleGraph.chromaticNumber_le_iff_colorable.mp h2)
 
 end BaileyCameronPraegerSchneider200710726P83
+
+end

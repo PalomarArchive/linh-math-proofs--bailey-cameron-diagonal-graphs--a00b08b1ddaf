@@ -9,7 +9,7 @@ In their study of the geometry of diagonal groups (Trans. Amer. Math. Soc. 375 (
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-- **Size.** 13 Lean modules (5,190 lines total), including the 50-line standalone specification [`Challenge.lean`](Challenge.lean).
+- **Size.** 13 Lean modules (5,247 lines total), including the 50-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
 

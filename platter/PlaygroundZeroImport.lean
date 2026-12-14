@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Resolving the Dichotomy in Problem 8.3 (Bailey–Cameron–Praeger–Schneider, Zero-Import Lean 4)
 * Sources: *Trans. Amer. Math. Soc.* 375 (2022), 5259–5311 (Problem 8.3, p. 5306);
@@ -104,3 +108,5 @@ theorem c4_m4_is_5_colorable : IsColorable diagAdj4 5 := ⟨w4, fun ⟨a,b,c,d�
 theorem bound_not_always_attained : ¬ HasCompleteMapping ∧ ¬ IsColorable diagAdj2 5 ∧ IsColorable diagAdj4 5 :=
   ⟨c4_no_complete_mapping, c4_m2_not_5_colorable, c4_m4_is_5_colorable⟩
 #print axioms bound_not_always_attained
+
+end
